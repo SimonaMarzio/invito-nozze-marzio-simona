@@ -5,6 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Marzio & Simona — Invito</title>
 
+<!-- Anteprima del link su WhatsApp e social. Se cambia l'indirizzo del sito,
+     aggiorna og:url e og:image (devono essere indirizzi completi). -->
+<meta name="description" content="Ci sposiamo! Tocca per aprire il nostro invito.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Marzio &amp; Simona — Il nostro invito">
+<meta property="og:description" content="Ci sposiamo! Tocca per aprire il nostro invito.">
+<meta property="og:url" content="https://giom98.github.io/invito-nozze-marzio-simona/">
+<meta property="og:image" content="https://giom98.github.io/invito-nozze-marzio-simona/anteprima.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Marzio e Simona si sposano">
+<meta name="twitter:card" content="summary_large_image">
+
 <!--
   ============================================================
   COME PERSONALIZZARE QUESTA PAGINA
@@ -36,6 +51,8 @@
   }
 
   *{ box-sizing:border-box; }
+
+  [hidden]{ display:none !important; }
 
   html,body{
     margin:0;
@@ -491,7 +508,7 @@
 </div>
 
 <!-- ===================== SCHERMATA 2: INVITO ===================== -->
-<div class="invite" id="invite">
+<div class="invite" id="invite" hidden>
   <div class="invite-card">
 
     <svg class="sprig-top" viewBox="0 0 200 60" aria-hidden="true">
@@ -620,6 +637,7 @@ DATI.dettagli.forEach(function(d){
 document.title = DATI.nomeUno + ' & ' + DATI.nomeDue + ' — Invito';
 
 /* ---------------- interazione busta ---------------- */
+const stage = document.getElementById('stage');
 const scene = document.getElementById('envelopeScene');
 const wrap = document.getElementById('envelopeWrap');
 const invite = document.getElementById('invite');
@@ -634,10 +652,14 @@ function openInvite(){
     wrap.classList.add('hide');
   }, 650);
 
+  // A dissolvenza finita la busta lascia il posto all'invito
   setTimeout(function(){
+    stage.hidden = true;
+    invite.hidden = false;
+    window.scrollTo(0, 0);
+    invite.getBoundingClientRect(); // forza il layout, così la transizione parte
     invite.classList.add('show');
-    invite.scrollIntoView({behavior:'smooth', block:'start'});
-  }, 900);
+  }, 1250);
 }
 
 scene.addEventListener('click', openInvite);
