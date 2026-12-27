@@ -457,6 +457,41 @@
     color:var(--ink);
   }
   .firma{ margin:14px 0 0; font-family:var(--serif); font-size:1.25rem; line-height:1.5; color:var(--verde); }
+
+  /* ---------- fiori ai lati, tra una sezione e l'altra ---------- */
+  .invite-card{ overflow:hidden; }
+  .fiori{
+    position:relative;
+    height:clamp(165px, 53vw, 270px);
+    margin:22px -32px 0;          /* arrivano fino al bordo del cartoncino */
+  }
+  .fiori img{ position:absolute; bottom:0; width:auto; transform-origin:50% 100%; }
+  .fiori .sx{ left:-6px; height:100%; }
+  .fiori .dx{ right:-12px; height:88%; }
+  .fiori.scambiati .sx{ left:auto; right:-6px; --specchio:-1; }
+  .fiori.scambiati .dx{ right:auto; left:-12px; --specchio:-1; }
+  .fiori + .sezione{ margin-top:0; padding-top:30px; border-top:0; }
+
+  /* ---------- comparsa durante lo scorrimento ---------- */
+  .appare{
+    opacity:0;
+    transform:translateY(26px);
+    transition:opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1), background .25s ease;
+  }
+  .appare.visto{ opacity:1; transform:none; }
+
+  .fiori img{
+    opacity:0;
+    transition:opacity 1.3s ease, transform 1.6s cubic-bezier(.2,.7,.2,1);
+  }
+  .fiori .sx, .fiori.scambiati .dx{ transform:translateX(-90px) rotate(-14deg) scaleX(var(--specchio, 1)); }
+  .fiori .dx, .fiori.scambiati .sx{ transform:translateX(90px) rotate(14deg) scaleX(var(--specchio, 1)); }
+  .fiori img:nth-child(2){ transition-delay:.25s; }
+  .fiori.visto .sx, .fiori.visto .dx, .fiori.scambiati.visto .sx, .fiori.scambiati.visto .dx{ opacity:1; transform:scaleX(var(--specchio, 1)); }
+
+  @media (prefers-reduced-motion: reduce){
+    .appare, .fiori img{ transition:none; }
+  }
 </style>
 </head>
 <body>
@@ -509,13 +544,21 @@
     </div>
     <p class="data" id="dataTesto"></p>
     <p class="frase" id="fraseTesto"></p>
-    <p class="testo" id="introTesto"></p>
-    <a class="bottone" href="#conferma">Conferma la tua presenza</a>
+
+    <div class="fiori" aria-hidden="true">
+      <img class="sx" src="fiori-sx.png" alt="" width="440" height="660">
+      <img class="dx" src="fiori-dx.png" alt="" width="560" height="640">
+    </div>
 
     <section class="sezione">
       <h2>Il Grande Giorno</h2>
       <div id="programma"></div>
     </section>
+
+    <div class="fiori scambiati" aria-hidden="true">
+      <img class="sx" src="fiori-sx.png" alt="" width="440" height="660">
+      <img class="dx" src="fiori-dx.png" alt="" width="560" height="640">
+    </div>
 
     <section class="sezione" id="conferma">
       <h2>Ci sarete?</h2>
@@ -541,6 +584,11 @@
       <p class="testo">Grazie di cuore!</p>
     </section>
 
+    <div class="fiori" aria-hidden="true">
+      <img class="sx" src="fiori-sx.png" alt="" width="440" height="660">
+      <img class="dx" src="fiori-dx.png" alt="" width="560" height="640">
+    </div>
+
     <section class="sezione">
       <p class="saluto">Non vediamo l'ora di festeggiare insieme a voi!</p>
       <p class="firma" id="firma"></p>
@@ -559,9 +607,7 @@ const DATI = {
   nomeDue: "Marzio",
   data: "10 Giugno 2027",
 
-  frase: "“Ci sono giorni che restano incisi nel cuore per sempre, e poterlo vivere insieme alle persone che amiamo è il dono più grande.”",
-
-  intro: "Benvenuti nel sito dedicato al nostro matrimonio! Qui troverete tutte le informazioni utili sulla cerimonia, sul ricevimento e su come raggiungerci per festeggiare insieme a noi questo giorno speciale.",
+  frase: "“Ci sono giorni che restano incisi nel cuore per sempre e poterlo vivere insieme alle persone che amiamo è il dono più grande.”",
 
   programma: [
     {
@@ -625,7 +671,6 @@ scrivi('nameOne', DATI.nomeUno);
 scrivi('nameTwo', DATI.nomeDue);
 scrivi('dataTesto', DATI.data);
 scrivi('fraseTesto', DATI.frase);
-scrivi('introTesto', DATI.intro);
 scrivi('rsvpTesto', DATI.rsvpTesto);
 scrivi('firma', DATI.nomeUno + ' & ' + DATI.nomeDue + ' · ' + DATI.data);
 
@@ -677,6 +722,27 @@ document.getElementById('rsvpForm').addEventListener('submit', function(e){
   scrivi('rsvpStato', 'Si apre WhatsApp con il messaggio già pronto: premete invio per completare la conferma.');
   window.open(linkConferma(nome, this.elements.presenza.value), '_blank', 'noopener');
 });
+
+/* ---------------- comparsa durante lo scorrimento ----------------
+   Va prima della busta: la copia nel cartoncino deve essere identica. */
+document.getElementById('invite').querySelectorAll('.sezione h2, .sezione h3, .sezione .testo, .riga, .bottone, .rsvp > label, .rsvp fieldset, .saluto, .firma')
+  .forEach(function(el){ el.classList.add('appare'); });
+
+(function(){
+  const elementi = document.getElementById('invite').querySelectorAll('.appare, .fiori');
+  if(!('IntersectionObserver' in window)){
+    elementi.forEach(function(el){ el.classList.add('visto'); });
+    return;
+  }
+  const occhio = new IntersectionObserver(function(voci){
+    voci.forEach(function(v){
+      if(!v.isIntersecting) return;
+      v.target.classList.add('visto');
+      occhio.unobserve(v.target);
+    });
+  }, {threshold:.15, rootMargin:'0px 0px -7% 0px'});
+  elementi.forEach(function(el){ occhio.observe(el); });
+})();
 
 /* ---------------- interazione busta ---------------- */
 const stage = document.getElementById('stage');
