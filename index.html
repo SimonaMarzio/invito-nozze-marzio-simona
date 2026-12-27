@@ -383,8 +383,8 @@
 
   .tappa + .tappa{ margin-top:52px; }
 
-  /* nomi di chiesa e villa in evidenza */
-  .luogo{
+  /* orario e nomi di chiesa e villa in evidenza */
+  .luogo, .ora{
     margin:8px -14px 0;
     font-family:var(--script);
     font-size:clamp(2.1rem, 9.6vw, 3rem);
@@ -400,6 +400,7 @@
     color:var(--verde);
   }
   .dove + .testo{ margin-top:14px; }
+  .ora + .testo{ margin-top:6px; }
 
   /* pulsante per la mappa: bordo dorato sottile, con segnaposto */
   .mappa{
@@ -670,7 +671,9 @@ const DATI = {
 
   programma: [
     {
-      prima: "Ci diremo “sì” alle ore 10:30, nella",
+      prima: "Ci diremo “sì” alle",
+      ora: "ore 10:30",
+      poi: "nella",
       luogo: "Chiesa Parrocchiale di San Giovanni Battista",
       dove: "Val Brembilla (BG)",
       dopo: "Sarà bellissimo avervi accanto a noi nel momento più emozionante della giornata.",
@@ -715,7 +718,8 @@ DATI.programma.forEach(function(t){
   const box = document.createElement('div');
   const a = document.createElement('a');
   box.className = 'tappa';
-  [['testo', t.prima], ['luogo', t.luogo], ['dove', t.dove], ['testo', t.dopo]].forEach(function(r){
+  [['testo', t.prima], ['ora', t.ora], ['testo', t.poi], ['luogo', t.luogo], ['dove', t.dove], ['testo', t.dopo]].forEach(function(r){
+    if(!r[1]) return;
     const p = document.createElement('p');
     p.className = r[0];
     p.textContent = r[1];
@@ -762,7 +766,7 @@ document.getElementById('rsvpForm').addEventListener('submit', function(e){
 
 /* ---------------- comparsa durante lo scorrimento ----------------
    Va prima della busta: la copia nel cartoncino deve essere identica. */
-document.getElementById('invite').querySelectorAll('.sezione h2, .sezione .testo, .luogo, .dove, .mappa, .regalo-dati p, .bottone, .rsvp > label, .rsvp fieldset, .saluto, .firma')
+document.getElementById('invite').querySelectorAll('.sezione h2, .sezione .testo, .ora, .luogo, .dove, .mappa, .regalo-dati p, .bottone, .rsvp > label, .rsvp fieldset, .saluto, .firma')
   .forEach(function(el){ el.classList.add('appare'); });
 
 (function(){
