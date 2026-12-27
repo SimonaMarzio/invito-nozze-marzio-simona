@@ -294,7 +294,7 @@
 
   /* copertina: la foto sfuma nel cartoncino sopra (sotto i nomi) e in basso */
   .copertina{ position:relative; margin:-36px -32px 0; padding-top:36px; overflow:hidden; }
-  .copertina .annuncio, .copertina .cornice{ position:relative; z-index:1; }
+  .copertina .annuncio, .copertina .cornice, .copertina .data{ position:relative; z-index:1; }
   .foto{
     display:block;
     width:100%;
@@ -342,18 +342,18 @@
   }
 
   .data{
-    margin:6px 0 0;
-    font-weight:600;
-    font-size:1.65rem;
-    color:var(--verde);
+    margin:8px 0 0;
+    font-family:var(--script);
+    font-size:clamp(2.1rem, 10vw, 2.9rem);
+    line-height:1.15;
+    color:var(--gold-testo);
   }
 
   .frase{
-    margin:24px auto 0;
-    max-width:30ch;
+    margin:14px -18px 0;           /* quasi a tutta larghezza: due righe su schermi ampi */
     font-style:italic;
     font-weight:500;
-    font-size:1.4rem;
+    font-size:clamp(1.12rem, 4.7vw, 1.32rem);
     line-height:1.5;
     color:var(--ink);
     text-wrap:balance;
@@ -562,10 +562,10 @@
       <img src="cornice.png" alt="" width="720" height="840">
       <h1 class="names"><span id="nameOne"></span><span class="amp">&amp;</span><span id="nameTwo"></span></h1>
     </div>
+    <p class="data" id="dataTesto"></p>
     <img class="foto" src="foto.jpg" width="1024" height="1188"
          alt="Simona e Marzio sorridenti con un cane tra le colline e i vigneti, mentre mostrano l'anello">
     </div>
-    <p class="data" id="dataTesto"></p>
     <p class="frase" id="fraseTesto"></p>
 
     <div class="fiori" aria-hidden="true">
