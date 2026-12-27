@@ -292,6 +292,29 @@
     text-align:center;
   }
 
+  /* copertina: la foto sfuma nel cartoncino sopra (sotto i nomi) e in basso */
+  .copertina{ position:relative; margin:-36px -32px 0; padding-top:36px; overflow:hidden; }
+  .copertina .annuncio, .copertina .cornice{ position:relative; z-index:1; }
+  .foto{
+    display:block;
+    width:100%;
+    height:auto;
+    margin-top:-37%;
+    -webkit-mask-image:linear-gradient(180deg, transparent 0, rgba(0,0,0,.12) 8%, rgba(0,0,0,.42) 18%, rgba(0,0,0,.8) 28%, #000 36%, #000 74%, rgba(0,0,0,.86) 81%, rgba(0,0,0,.5) 89%, rgba(0,0,0,.15) 96%, transparent 100%);
+    mask-image:linear-gradient(180deg, transparent 0, rgba(0,0,0,.12) 8%, rgba(0,0,0,.42) 18%, rgba(0,0,0,.8) 28%, #000 36%, #000 74%, rgba(0,0,0,.86) 81%, rgba(0,0,0,.5) 89%, rgba(0,0,0,.15) 96%, transparent 100%);
+  }
+  @media (max-width:560px){
+    .foto{ width:122%; max-width:none; margin:-45% 0 0 -9%; }   /* sul telefono i volti sono più grandi */
+  }
+
+  .annuncio{
+    margin:0 0 14px;
+    font-family:var(--script);
+    font-size:clamp(2.3rem, 11vw, 3.2rem);
+    line-height:1.15;
+    color:var(--gold-testo);
+  }
+
   /* nomi dentro la cornice con le foglie */
   .cornice{
     position:relative;
@@ -319,7 +342,7 @@
   }
 
   .data{
-    margin:12px 0 0;
+    margin:6px 0 0;
     font-weight:600;
     font-size:1.65rem;
     color:var(--verde);
@@ -533,9 +556,14 @@
 <div class="invite" id="invite" tabindex="-1" hidden>
   <div class="invite-card">
 
+    <div class="copertina">
+    <p class="annuncio" id="annuncioTesto"></p>
     <div class="cornice">
       <img src="cornice.png" alt="" width="720" height="840">
       <h1 class="names"><span id="nameOne"></span><span class="amp">&amp;</span><span id="nameTwo"></span></h1>
+    </div>
+    <img class="foto" src="foto.jpg" width="1024" height="1188"
+         alt="Simona e Marzio sorridenti con un cane tra le colline e i vigneti, mentre mostrano l'anello">
     </div>
     <p class="data" id="dataTesto"></p>
     <p class="frase" id="fraseTesto"></p>
@@ -601,6 +629,7 @@
    Le voci lasciate vuote ("") non compaiono nella pagina.
    ============================================================ */
 const DATI = {
+  annuncio: "Ci Sposiamo!",
   nomeUno: "Simona",
   nomeDue: "Marzio",
   data: "10 Giugno 2027",
@@ -638,6 +667,7 @@ const DATI = {
 
 function scrivi(id, testo){ document.getElementById(id).textContent = testo; }
 
+scrivi('annuncioTesto', DATI.annuncio);
 scrivi('nameOne', DATI.nomeUno);
 scrivi('nameTwo', DATI.nomeDue);
 scrivi('dataTesto', DATI.data);
