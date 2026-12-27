@@ -402,8 +402,8 @@
   .dove + .testo{ margin-top:14px; }
   .ora + .testo{ margin-top:6px; }
 
-  /* pulsante per la mappa: bordo dorato sottile, con segnaposto */
-  .mappa{
+  /* pulsanti: bordo dorato sottile, con una piccola icona */
+  .mappa, .bottone{
     display:inline-flex;
     align-items:center;
     gap:10px;
@@ -413,39 +413,34 @@
     border:1px solid var(--gold);
     border-radius:999px;
     box-shadow:inset 0 0 0 3px var(--paper), inset 0 0 0 4px rgba(169,129,45,0.35);
+    background:transparent;
+    font-family:var(--serif);
     font-style:italic;
     font-weight:600;
     font-size:clamp(1.05rem, 5.2vw, 1.2rem);
     line-height:1.2;
     color:var(--gold-testo);
     text-decoration:none;
+    cursor:pointer;
   }
-  .mappa::before{
+  .mappa::before, .bottone::before{
     content:"";
     width:15px; height:20px;
     flex:none;
     background:currentColor;
-    -webkit-mask:var(--segnaposto) center/contain no-repeat;
-    mask:var(--segnaposto) center/contain no-repeat;
-    --segnaposto:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 20'%3E%3Cpath fill-rule='evenodd' d='M7.5 0A7.5 7.5 0 0 0 0 7.5C0 13 7.5 20 7.5 20S15 13 15 7.5A7.5 7.5 0 0 0 7.5 0Zm0 10.3a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6Z'/%3E%3C/svg%3E");
+    -webkit-mask:var(--icona) center/contain no-repeat;
+    mask:var(--icona) center/contain no-repeat;
   }
-  .mappa:hover{ background:var(--gold-testo); box-shadow:none; color:#fff; }
+  .mappa{ --icona:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 20'%3E%3Cpath fill-rule='evenodd' d='M7.5 0A7.5 7.5 0 0 0 0 7.5C0 13 7.5 20 7.5 20S15 13 15 7.5A7.5 7.5 0 0 0 7.5 0Zm0 10.3a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6Z'/%3E%3C/svg%3E"); }
+  .mappa:hover, .bottone:hover{ background:var(--gold-testo); box-shadow:none; color:#fff; }
 
   .bottone{
-    display:block;
+    display:flex;
+    width:fit-content;
     margin:32px auto 0;
-    padding:13px 40px 15px;
-    border:0;
-    border-radius:999px;
-    background:var(--verde);
-    color:#fff;
-    font-family:var(--serif);
-    font-style:italic;
-    font-weight:600;
-    font-size:1.3rem;
-    cursor:pointer;
+    --icona:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 14'%3E%3Cpath d='M0 1.6V12.5A1.5 1.5 0 0 0 1.5 14H18.5A1.5 1.5 0 0 0 20 12.5V1.6L10 8.6ZM.9 0 10 6.4 19.1 0Z'/%3E%3C/svg%3E");
   }
-  .bottone:hover{ background:var(--ink); }
+  .bottone::before{ width:20px; height:14px; }
   .bottone:focus-visible, .mappa:focus-visible, .rsvp input:focus-visible{ outline:2px solid var(--gold); outline-offset:4px; }
 
   .rsvp{ margin:28px auto 0; max-width:380px; font-weight:500; font-size:1.3rem; color:var(--ink); }
