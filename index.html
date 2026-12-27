@@ -84,9 +84,10 @@
      SCHERMATA 1 — BUSTA
      ============================================================ */
   .stage{
-    --seal:min(46vw, 25vh, 210px);  /* diametro del sigillo */
-    --tip:54%;                      /* altezza della punta della busta */
-    --durata:3.4s;                  /* durata di tutta l'apertura */
+    --seal:min(33vw, 18vh, 165px);  /* diametro del sigillo */
+    --tip:44%;                      /* altezza della punta della busta */
+    --durata:3.4s;                  /* apertura della busta */
+    --slega:1.15s;                  /* prima si scioglie il fiocco */
     position:fixed;
     inset:0;
     z-index:1;
@@ -111,7 +112,7 @@
     position:absolute;
     inset:0;
   }
-  .env-back{ z-index:1; background:linear-gradient(180deg, #6d5b52, #5d4d45); }
+  .env-back{ z-index:1; background:linear-gradient(180deg, #4b5546, #3f483b); }
   .env-card{ z-index:2; transform:translateY(4vh); pointer-events:none; }
   .env-front{ z-index:3; }
   .env-flap{ z-index:4; perspective:1800px; perspective-origin:50% 30%; }
@@ -120,13 +121,13 @@
   .pocket{
     position:absolute;
     inset:0;
-    filter:drop-shadow(0 -2px 6px rgba(50,36,30,0.45));
+    filter:drop-shadow(0 -2px 6px rgba(26,33,23,0.45));
   }
   .pocket-paper{
     position:absolute;
     inset:0;
-    background:linear-gradient(180deg, #a08d83 0%, #927f75 60%, #857268 100%);
-    clip-path:polygon(0 0, 50% 51%, 100% 0, 100% 100%, 0 100%);
+    background:url(grana.png) 0 0/160px, linear-gradient(180deg, #76826e 0%, #6b7764 60%, #5f6b59 100%);
+    clip-path:polygon(0 0, 50% 41%, 100% 0, 100% 100%, 0 100%);
   }
   .env-folds{
     position:absolute;
@@ -148,22 +149,26 @@
     -webkit-backface-visibility:hidden;
     backface-visibility:hidden;
   }
-  .flap-out{ filter:drop-shadow(0 5px 9px rgba(50,36,30,0.42)); }
+  .flap-shadow{
+    position:absolute;
+    inset:0;
+    filter:drop-shadow(0 1px 0 rgba(236,240,226,0.55)) drop-shadow(0 5px 8px rgba(26,33,23,0.5));
+  }
   .flap-in{ transform:rotateX(180deg); }
   .flap-paper{
     position:absolute;
     inset:0;
-    background:linear-gradient(180deg, #b19e94 0%, #bcaaa0 100%);
+    background:url(grana.png) 0 0/160px, linear-gradient(180deg, #7d8975 0%, #87937e 100%);
     clip-path:polygon(0 0, 100% 0, 50% 100%);
   }
   .flap-in .flap-paper{
-    background:linear-gradient(0deg, #8a776d 0%, #a08d83 45%, #ab988e 100%);
+    background:url(grana.png) 0 0/160px, linear-gradient(0deg, #667260 0%, #7a8672 45%, #87937e 100%);
     clip-path:polygon(0 100%, 100% 100%, 50% 0);
   }
   .flap-shade{
     position:absolute;
     inset:0;
-    background:#2e211b;
+    background:#1a2117;
     opacity:0;
   }
 
@@ -175,11 +180,31 @@
     margin-top:calc(var(--seal) / -2 - 8px);
   }
   .seal img{ display:block; width:100%; height:100%; }
+  .seal{ filter:drop-shadow(0 4px 5px rgba(20,26,18,0.5)); }
+
+  /* spago: disegnato dallo script su tutta la larghezza della busta */
+  .twine{
+    position:absolute;
+    left:0; top:0;
+    pointer-events:none;
+  }
+
+  /* cartellino appeso sotto il sigillo */
+  .tag{
+    --tag:min(46vw, 25vh, 225px);
+    position:absolute;
+    left:50%; top:calc(100% - 8px);
+    width:var(--tag);
+    margin-left:calc(var(--tag) / -2);
+    transform:rotate(-4deg);
+    transform-origin:50% 0;
+  }
+  .tag img{ display:block; width:100%; height:auto; }
 
   .prompt{
     position:absolute;
     left:50%;
-    top:calc(var(--tip) + var(--seal) / 2 + 34px);
+    top:calc(var(--tip) + min(46vw, 25vh, 225px) * 1.6 + 2vh);
     transform:translateX(-50%);
     margin:0;
     white-space:nowrap;
@@ -195,13 +220,14 @@
   /* ---------- apertura ---------- */
   .open{ cursor:default; }
   .open .prompt{ opacity:0; }
-  .open .env-back, .open .env-front{ animation:busta var(--durata) linear both; }
-  .open .env-flap{ animation:busta var(--durata) linear both, dietro var(--durata) linear both; }
-  .open .env-card{ animation:cartoncino var(--durata) linear both; }
-  .open .flap{ animation:linguetta var(--durata) linear both; }
+  .open .env-back, .open .env-front{ animation:busta var(--durata) linear var(--slega) both; }
+  .open .env-flap{ animation:busta var(--durata) linear var(--slega) both, dietro var(--durata) linear var(--slega) both; }
+  .open .env-card{ animation:cartoncino var(--durata) linear var(--slega) both; }
+  .open .flap{ animation:linguetta var(--durata) linear var(--slega) both; }
   .open .seal{ animation:pressione .32s ease-in-out both; }
-  .open .flap-out .flap-shade{ animation:ombra-fuori var(--durata) linear both; }
-  .open .flap-in .flap-shade{ animation:ombra-dentro var(--durata) linear both; }
+  .open .tag{ animation:cartellino 1.1s linear .15s both; }
+  .open .flap-out .flap-shade{ animation:ombra-fuori var(--durata) linear var(--slega) both; }
+  .open .flap-in .flap-shade{ animation:ombra-dentro var(--durata) linear var(--slega) both; }
 
   /* la busta scende un po' mentre si apre, poi si sfila dal cartoncino */
   @keyframes busta{
@@ -223,6 +249,13 @@
   @keyframes dietro{
     0%, 28%{ z-index:4; }
     28.1%, 100%{ z-index:1; }
+  }
+  /* il cartellino oscilla e cade quando il fiocco si scioglie */
+  @keyframes cartellino{
+    0%{ transform:rotate(-4deg); animation-timing-function:ease-in-out; }
+    22%{ transform:rotate(5deg); animation-timing-function:ease-in-out; }
+    42%{ transform:translateY(0) rotate(-2deg); animation-timing-function:cubic-bezier(.55,.05,.85,.6); }
+    100%{ transform:translateY(90vh) rotate(-19deg); }
   }
   @keyframes pressione{
     50%{ transform:scale(.955); }
@@ -446,8 +479,8 @@
       <div class="pocket">
         <div class="pocket-paper">
           <svg class="env-folds" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0 100 L50 50 L100 100 Z" fill="#fff" opacity=".045"/>
-            <path d="M0 100 L50 50 L100 100" fill="none" stroke="#4a382f" stroke-opacity=".2" vector-effect="non-scaling-stroke"/>
+            <path d="M0 100 L50 41 L100 100 Z" fill="#fff" opacity=".045"/>
+            <path d="M0 100 L50 41 L100 100" fill="none" stroke="#2c3528" stroke-opacity=".2" vector-effect="non-scaling-stroke"/>
           </svg>
         </div>
       </div>
@@ -458,8 +491,10 @@
       <div class="flap">
         <div class="flap-in"><div class="flap-paper"><div class="flap-shade"></div></div></div>
         <div class="flap-out">
-          <div class="flap-paper"><div class="flap-shade"></div></div>
-          <!-- Le iniziali M&S fanno parte dell'immagine sigillo.png -->
+          <div class="flap-shadow"><div class="flap-paper"><div class="flap-shade"></div></div></div>
+          <canvas class="twine" id="twine"></canvas>
+          <div class="tag"><img src="cartellino.png" alt="" width="480" height="760"></div>
+          <!-- Le iniziali M&S fanno parte delle immagini sigillo.png e cartellino.png -->
           <div class="seal"><img src="sigillo.png" alt="" width="560" height="560"></div>
         </div>
       </div>
@@ -621,6 +656,118 @@ function showInvite(){
   invite.focus({preventScroll:true});
 }
 
+/* ---------------- spago ----------------
+   Lo spago è una striscia (spago.png) piegata lungo delle curve.
+   Misure in "diametri del sigillo", con l'origine nel nodo. */
+const twine = document.getElementById('twine');
+const spago = new Image();
+const FILI = {
+  asolaSx: [[0,0, -.55,-.85, -1.55,-1.05, -1.38,-.42], [-1.38,-.42, -1.25,.02, -.5,.12, 0,0]],
+  asolaDx: [[0,0, .5,-.98, 1.38,-1.12, 1.36,-.5], [1.36,-.5, 1.33,-.06, .55,.1, 0,0]],
+  codaSx:  [[0,0, -.45,.12, -.72,.62, -1.22,.86]],
+  codaDx:  [[0,0, .5,.1, .78,.75, 1.16,1.12]]
+};
+
+function punti(curve, scala){
+  const out = [];
+  curve.forEach(function(b){
+    for(let i = 0; i <= 40; i++){
+      const t = i / 40, m = 1 - t;
+      const k = [m*m*m, 3*m*m*t, 3*m*t*t, t*t*t];
+      out.push([
+        scala * (k[0]*b[0] + k[1]*b[2] + k[2]*b[4] + k[3]*b[6]),
+        scala * (k[0]*b[1] + k[1]*b[3] + k[2]*b[5] + k[3]*b[7])
+      ]);
+    }
+  });
+  return out;
+}
+
+// Disegna un filo lungo i punti: prima l'ombra, poi la striscia a fettine
+function filo(ctx, pts, spess, inizio){
+  ctx.lineCap = 'butt';
+  ctx.lineJoin = 'round';
+  [[1.15,.10],[.85,.13],[.55,.15]].forEach(function(o){
+    ctx.beginPath();
+    pts.forEach(function(p){ ctx.lineTo(p[0] + spess*.18, p[1] + spess*.38); });
+    ctx.lineWidth = spess * o[0];
+    ctx.strokeStyle = 'rgba(18,24,16,' + o[1] + ')';
+    ctx.stroke();
+  });
+  const h = spess * 96 / 50, zoom = 96 / h, passo = 2;
+  let s = inizio, resto = 0;
+  for(let i = 1; i < pts.length; i++){
+    const ax = pts[i-1][0], ay = pts[i-1][1];
+    const dx = pts[i][0] - ax, dy = pts[i][1] - ay, len = Math.hypot(dx, dy);
+    if(len < .01) continue;
+    const ang = Math.atan2(dy, dx);
+    let d = resto;
+    for(; d < len; d += passo){
+      ctx.save();
+      ctx.translate(ax + dx*d/len, ay + dy*d/len);
+      ctx.rotate(ang);
+      ctx.drawImage(spago, (s * zoom) % 1010, 0, 3 * zoom, 96, -.5, -h/2, 3, h);
+      ctx.restore();
+      s += passo;
+    }
+    resto = d - len;
+  }
+}
+
+// sciolto: 0 = fiocco fatto, 1 = asole sfilate; via: 0 = al suo posto, 1 = fuori schermo
+function disegnaSpago(sciolto, via){
+  if(!spago.complete || !spago.naturalWidth) return;
+  const W = scene.clientWidth, H = scene.clientHeight;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  if(twine.width !== Math.round(W*dpr) || twine.height !== Math.round(H*dpr)){
+    twine.width = Math.round(W*dpr);
+    twine.height = Math.round(H*dpr);
+    twine.style.width = W + 'px';
+    twine.style.height = H + 'px';
+  }
+  const ctx = twine.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  if(via >= 1) return;
+
+  const sig = document.querySelector('.seal');
+  const u = sig.offsetWidth, x = sig.offsetLeft + u/2, y = sig.offsetTop + u/2;
+  const spess = u * .088, fuga = via * (W/2 + u*1.8);
+  const sposta = function(pts, verso){
+    return pts.map(function(p){ return [x + p[0] + verso*fuga, y + p[1] + Math.abs(verso)*via*u*.5]; });
+  };
+  const m = W/2 + 30;
+  [-1, 1].forEach(function(v){
+    filo(ctx, sposta([[0,-.03*u],[v*m*.5, -.10*u],[v*m, -.13*u]], v), spess, 40);
+    filo(ctx, sposta([[0,.05*u],[v*m*.5, .07*u],[v*m, .04*u]], v), spess, 310);
+  });
+  // tirando le code, le asole si accorciano e le code si allungano
+  filo(ctx, sposta(punti(FILI.codaSx, u*(1 + .35*sciolto)), -1), spess, 120);
+  filo(ctx, sposta(punti(FILI.codaDx, u*(1 + .35*sciolto)), 1), spess, 520);
+  if(sciolto < .97){
+    filo(ctx, sposta(punti(FILI.asolaSx, u*(1 - sciolto)), 0), spess, 200);
+    filo(ctx, sposta(punti(FILI.asolaDx, u*(1 - sciolto)), 0), spess, 640);
+  }
+}
+
+function spagoAlTempo(ms){
+  const a = Math.min(1, Math.max(0, (ms - 120) / 620));
+  const b = Math.min(1, Math.max(0, (ms - 620) / 560));
+  disegnaSpago(a*a*(3 - 2*a), b*b);
+  return b < 1;
+}
+
+function sciogliFiocco(){
+  const inizio = performance.now();
+  requestAnimationFrame(function passo(){
+    if(spagoAlTempo(performance.now() - inizio)) requestAnimationFrame(passo);
+  });
+}
+
+spago.onload = function(){ if(!opened) disegnaSpago(0, 0); };
+spago.src = 'spago.png';
+window.addEventListener('resize', function(){ if(!opened) disegnaSpago(0, 0); });
+
 function openInvite(){
   if(opened) return;
   opened = true;
@@ -634,10 +781,11 @@ function openInvite(){
   // Riserva subito lo spazio della barra di scorrimento, così alla fine nulla si sposta
   document.documentElement.style.overflowY = 'scroll';
   scene.classList.add('open');
+  sciogliFiocco();
   envFront.addEventListener('animationend', function(e){
     if(e.target === envFront) showInvite();
   });
-  setTimeout(showInvite, 5000); // sicurezza, se l'animazione non partisse
+  setTimeout(showInvite, 7000); // sicurezza, se l'animazione non partisse
 }
 
 scene.addEventListener('click', openInvite);
