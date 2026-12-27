@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Marzio & Simona — Invito</title>
+<title>Simona & Marzio — 10 Giugno 2027</title>
 
 <!-- Anteprima del link su WhatsApp e social. Se cambia l'indirizzo del sito,
      aggiorna og:url e og:image (devono essere indirizzi completi). -->
-<meta name="description" content="Ci sposiamo! Tocca per aprire il nostro invito.">
+<meta name="description" content="Ci sposiamo! Aprite la busta per scoprire il nostro invito.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
-<meta property="og:title" content="Marzio &amp; Simona — Il nostro invito">
-<meta property="og:description" content="Ci sposiamo! Tocca per aprire il nostro invito.">
+<meta property="og:title" content="Simona &amp; Marzio — 10 Giugno 2027">
+<meta property="og:description" content="Ci sposiamo! Aprite la busta per scoprire il nostro invito.">
 <meta property="og:url" content="https://giom98.github.io/invito-nozze-marzio-simona/">
-<meta property="og:image" content="https://giom98.github.io/invito-nozze-marzio-simona/anteprima.png">
+<meta property="og:image" content="https://giom98.github.io/invito-nozze-marzio-simona/anteprima.png?v=2">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Marzio e Simona si sposano">
+<meta property="og:image:alt" content="Simona e Marzio si sposano il 10 Giugno 2027">
 <meta name="twitter:card" content="summary_large_image">
 
 <!--
@@ -43,8 +43,8 @@
     --paper-dark:#ECE3CE;
     --gold:#A9812D;
     --gold-soft:#c9a765;
-    --wax:#8B3A3A;
-    --wax-dark:#6e2c2c;
+    --verde:#4f5e49;
+    --gold-testo:#85621a;
     --sage:#7C8B6F;
     --serif: 'Cormorant Garamond', serif;
     --sans: 'Jost', sans-serif;
@@ -272,194 +272,191 @@
   /* ============================================================
      SCHERMATA 2 — INVITO
      ============================================================ */
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
+
   .invite{
     position:relative;
     z-index:1;
     max-width:640px;
     margin:0 auto;
-    padding: 64px 24px 100px;
+    padding:64px 24px 100px;
   }
-
   .invite:focus{ outline:none; }
 
   .invite-card{
     background:var(--paper);
     border:1px solid rgba(169,129,45,0.3);
     box-shadow:0 30px 60px -30px rgba(46,58,44,0.35);
-    padding: 56px 32px 48px;
+    padding:36px 32px 48px;
     text-align:center;
   }
 
-  .sprig-top{ width:150px; margin:0 auto 8px; display:block; }
-  .sprig-bottom{ width:150px; margin:24px auto 0; display:block; transform:scaleY(-1); }
-
-  .eyebrow-note{
-    font-family:var(--serif);
-    font-style:italic;
-    color:var(--ink-soft);
-    font-size:1.05rem;
-    line-height:1.6;
-    max-width:34ch;
-    margin:0 auto 30px;
+  /* nomi dentro la cornice con le foglie */
+  .cornice{
+    position:relative;
+    width:min(100%, 330px);
+    margin:0 auto;
   }
-
+  .cornice img{ display:block; width:100%; height:auto; }
   .names{
+    position:absolute;
+    left:0; right:0; top:48.5%;
+    transform:translateY(-50%);
+    margin:0;
     font-family:var(--serif);
     font-weight:500;
-    font-size:clamp(2.4rem, 9vw, 3.4rem);
-    line-height:1.05;
+    font-size:clamp(2.4rem, 12vw, 3.2rem);
+    line-height:1;
     color:var(--ink);
-    margin:0;
   }
-
   .amp{
     display:block;
     font-style:italic;
     color:var(--gold);
-    font-size:0.55em;
-    margin:6px 0;
+    font-size:.6em;
+    line-height:1.1;
   }
 
-  .hr{
-    width:64px;
-    height:1px;
-    background:var(--gold-soft);
-    margin:28px auto;
-    border:none;
-  }
-
-  .date-line{
-    font-family:var(--sans);
-    letter-spacing:.08em;
-    font-size:1.05rem;
-    color:var(--ink);
-  }
-
-  .date-line strong{
-    display:block;
+  .data{
+    margin:14px 0 0;
     font-family:var(--serif);
     font-weight:600;
     font-size:1.7rem;
-    letter-spacing:0;
-    margin-top:4px;
-    color:var(--wax-dark);
+    color:var(--verde);
   }
 
-  .details{
-    margin-top:44px;
-    display:flex;
-    flex-direction:column;
-    gap:26px;
-    text-align:left;
-  }
-
-  .detail-row{
-    display:grid;
-    grid-template-columns:96px 1fr;
-    gap:14px;
-    align-items:start;
-    border-top:1px solid rgba(169,129,45,0.22);
-    padding-top:18px;
-  }
-
-  .detail-label{
+  .frase{
+    margin:26px auto 0;
+    max-width:32ch;
     font-family:var(--serif);
     font-style:italic;
-    color:var(--gold);
-    font-size:1.05rem;
-    padding-top:1px;
+    font-size:1.3rem;
+    line-height:1.5;
+    color:var(--ink);
+    text-wrap:balance;
   }
 
-  .detail-body strong{
-    display:block;
+  .testo{
+    margin:22px auto 0;
+    max-width:46ch;
+    font-weight:300;
+    font-size:1rem;
+    line-height:1.65;
+    color:var(--ink-soft);
+  }
+
+  .sezione{
+    margin-top:52px;
+    padding-top:44px;
+    border-top:1px solid rgba(169,129,45,0.3);
+    scroll-margin-top:12px;
+  }
+  .sezione h2{
+    margin:0;
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:2.2rem;
+    line-height:1.1;
+    color:var(--ink);
+  }
+
+  .tappa{ margin-top:36px; }
+  .tappa h3{
+    margin:0 0 14px;
+    font-family:var(--serif);
+    font-style:italic;
+    font-weight:500;
+    font-size:1.55rem;
+    color:var(--gold-testo);
+  }
+  .tappa dl{ margin:0; text-align:left; }
+  .riga{
+    display:grid;
+    grid-template-columns:104px 1fr;
+    gap:14px;
+    padding:13px 0;
+    border-top:1px solid rgba(169,129,45,0.2);
+  }
+  .riga dt{
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:1.05rem;
+    color:var(--gold-testo);
+  }
+  .riga dd{
+    margin:0;
+    font-weight:300;
+    font-size:1rem;
+    line-height:1.55;
+    color:var(--ink-soft);
+    overflow-wrap:anywhere;
+  }
+  .riga dd.forte{ font-weight:500; color:var(--ink); }
+
+  .bottone{
+    display:inline-block;
+    margin-top:28px;
+    padding:15px 32px;
+    border:1px solid var(--verde);
+    background:var(--verde);
+    color:#fff;
     font-family:var(--sans);
+    font-weight:500;
+    font-size:1rem;
+    text-decoration:none;
+    cursor:pointer;
+    transition:background .25s ease;
+  }
+  .bottone:hover{ background:var(--ink); }
+  .bottone:focus-visible, .rsvp input:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+  .bottone.leggero{ margin-top:16px; padding:12px 26px; background:transparent; color:var(--verde); }
+  .bottone.leggero:hover{ background:rgba(79,94,73,0.1); }
+
+  .rsvp{ margin:30px auto 0; max-width:420px; text-align:left; }
+  .rsvp fieldset{ margin:26px 0 0; padding:0; border:0; }
+  .rsvp legend, .rsvp .etichetta{
+    display:block;
+    padding:0;
+    margin-bottom:8px;
     font-weight:500;
     color:var(--ink);
-    font-size:1rem;
-    margin-bottom:3px;
   }
-
-  .detail-body span{
-    display:block;
+  .rsvp input[type=text]{
+    width:100%;
+    padding:13px 14px;
+    border:1px solid #8b9682;
+    border-radius:0;
+    background:#fffdf7;
     font-family:var(--sans);
-    font-weight:300;
-    color:var(--ink-soft);
-    font-size:.94rem;
-    line-height:1.5;
+    font-size:1rem;
+    color:var(--ink);
   }
+  .scelta{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    padding:13px 14px;
+    margin-top:8px;
+    border:1px solid rgba(79,94,73,0.35);
+    cursor:pointer;
+    color:var(--ink);
+  }
+  .scelta:has(input:checked){ border-color:var(--verde); background:rgba(79,94,73,0.09); }
+  .scelta input{ width:20px; height:20px; margin:0; flex:none; accent-color:var(--verde); }
+  .rsvp .bottone{ width:100%; }
+  .stato{ margin:14px 0 0; text-align:center; font-size:.95rem; line-height:1.5; color:var(--ink); }
+  .stato:empty{ display:none; }
 
-  .message{
-    margin-top:40px;
+  .saluto{
+    margin:0;
     font-family:var(--serif);
     font-style:italic;
-    color:var(--ink-soft);
-    font-size:1.15rem;
-    line-height:1.7;
+    font-size:1.5rem;
+    line-height:1.4;
+    color:var(--ink);
   }
-
-  .rsvp{
-    margin-top:40px;
-    padding-top:32px;
-    border-top:1px solid rgba(169,129,45,0.22);
-  }
-
-  .rsvp-label{
-    font-family:var(--sans);
-    letter-spacing:.06em;
-    font-size:.85rem;
-    color:var(--ink-soft);
-    margin-bottom:16px;
-  }
-
-  .rsvp-button{
-    display:inline-block;
-    font-family:var(--sans);
-    font-weight:500;
-    font-size:.92rem;
-    letter-spacing:.03em;
-    color:var(--paper);
-    background:var(--ink);
-    padding:14px 34px;
-    text-decoration:none;
-    transition:background .25s ease, transform .25s ease;
-  }
-
-  .rsvp-button:hover{
-    background:var(--wax-dark);
-    transform:translateY(-1px);
-  }
-
-  .rsvp-deadline{
-    margin-top:14px;
-    font-family:var(--sans);
-    font-weight:300;
-    font-size:.82rem;
-    color:var(--ink-soft);
-  }
-
-  .rsvp-alt{
-    margin-top:14px;
-    font-family:var(--sans);
-    font-weight:300;
-    font-size:.82rem;
-    color:var(--ink-soft);
-  }
-
-  .rsvp-alt a{
-    color:var(--gold);
-    text-decoration:none;
-    border-bottom:1px solid var(--gold-soft);
-  }
-
-  footer.credit{
-    text-align:center;
-    font-family:var(--sans);
-    font-size:.72rem;
-    color:var(--ink-soft);
-    opacity:.6;
-    margin-top:36px;
-  }
-
+  .firma{ margin:14px 0 0; font-family:var(--serif); font-size:1.25rem; line-height:1.5; color:var(--verde); }
 </style>
 </head>
 <body>
@@ -506,130 +503,180 @@
 <div class="invite" id="invite" tabindex="-1" hidden>
   <div class="invite-card">
 
-    <svg class="sprig-top" viewBox="0 0 200 60" aria-hidden="true">
-      <path d="M100 30 C70 10, 40 20, 15 8" fill="none" stroke="#7C8B6F" stroke-width="1.4"/>
-      <path d="M100 30 C130 10, 160 20, 185 8" fill="none" stroke="#7C8B6F" stroke-width="1.4"/>
-      <ellipse cx="35" cy="12" rx="7" ry="3.2" fill="#7C8B6F" opacity=".8" transform="rotate(-20 35 12)"/>
-      <ellipse cx="55" cy="22" rx="7" ry="3.2" fill="#7C8B6F" opacity=".8" transform="rotate(-8 55 22)"/>
-      <ellipse cx="165" cy="12" rx="7" ry="3.2" fill="#7C8B6F" opacity=".8" transform="rotate(20 165 12)"/>
-      <ellipse cx="145" cy="22" rx="7" ry="3.2" fill="#7C8B6F" opacity=".8" transform="rotate(8 145 22)"/>
-      <circle cx="100" cy="34" r="3" fill="#A9812D"/>
-    </svg>
-
-    <p class="eyebrow-note" id="eyebrowNote"></p>
-
-    <h1 class="names">
-      <span id="nameOne"></span>
-      <span class="amp">&amp;</span>
-      <span id="nameTwo"></span>
-    </h1>
-
-    <hr class="hr">
-
-    <p class="date-line" id="dateLine"></p>
-
-    <div class="details" id="detailsList"></div>
-
-    <p class="message" id="messageText"></p>
-
-    <div class="rsvp">
-      <p class="rsvp-label" id="rsvpLabel"></p>
-      <a class="rsvp-button" id="rsvpButton" href="#" target="_blank" rel="noopener">Conferma su WhatsApp</a>
-      <p class="rsvp-alt">oppure <a id="rsvpEmailLink" href="#">scrivici una email</a></p>
-      <p class="rsvp-deadline" id="rsvpDeadline"></p>
+    <div class="cornice">
+      <img src="cornice.png" alt="" width="720" height="840">
+      <h1 class="names"><span id="nameOne"></span><span class="amp">&amp;</span><span id="nameTwo"></span></h1>
     </div>
+    <p class="data" id="dataTesto"></p>
+    <p class="frase" id="fraseTesto"></p>
+    <p class="testo" id="introTesto"></p>
+    <a class="bottone" href="#conferma">Conferma la tua presenza</a>
 
-    <svg class="sprig-bottom" viewBox="0 0 200 60" aria-hidden="true">
-      <path d="M100 30 C70 10, 40 20, 15 8" fill="none" stroke="#7C8B6F" stroke-width="1.4"/>
-      <path d="M100 30 C130 10, 160 20, 185 8" fill="none" stroke="#7C8B6F" stroke-width="1.4"/>
-      <ellipse cx="35" cy="12" rx="7" ry="3.2" fill="#7C8B6F" opacity=".8" transform="rotate(-20 35 12)"/>
-      <ellipse cx="55" cy="22" rx="7" ry="3.2" fill="#7C8B6F" opacity=".8" transform="rotate(-8 55 22)"/>
-      <ellipse cx="165" cy="12" rx="7" ry="3.2" fill="#7C8B6F" opacity=".8" transform="rotate(20 165 12)"/>
-      <ellipse cx="145" cy="22" rx="7" ry="3.2" fill="#7C8B6F" opacity=".8" transform="rotate(8 145 22)"/>
-      <circle cx="100" cy="34" r="3" fill="#A9812D"/>
-    </svg>
+    <section class="sezione">
+      <h2>Il Grande Giorno</h2>
+      <div id="programma"></div>
+    </section>
+
+    <section class="sezione" id="conferma">
+      <h2>Ci sarete?</h2>
+      <p class="testo" id="rsvpTesto"></p>
+      <form class="rsvp" id="rsvpForm">
+        <label><span class="etichetta">Nome e Cognome (obbligatorio)</span>
+          <input type="text" name="nome" autocomplete="name" maxlength="80" required></label>
+        <fieldset>
+          <legend>Confermi la tua presenza?</legend>
+          <label class="scelta"><input type="radio" name="presenza" value="si" required> Sì, sarò presente con gioia!</label>
+          <label class="scelta"><input type="radio" name="presenza" value="no"> Purtroppo non potrò esserci</label>
+        </fieldset>
+        <button class="bottone" type="submit">Invia Conferma</button>
+        <p class="stato" id="rsvpStato" role="status"></p>
+      </form>
+    </section>
+
+    <!-- Compare solo quando in DATI sono presenti intestatario e IBAN -->
+    <section class="sezione" id="regalo" hidden>
+      <h2>Un pensiero per noi</h2>
+      <p class="testo" id="regaloTesto"></p>
+      <div class="tappa"><dl id="regaloDati"></dl></div>
+      <p class="testo">Grazie di cuore!</p>
+    </section>
+
+    <section class="sezione">
+      <p class="saluto">Non vediamo l'ora di festeggiare insieme a voi!</p>
+      <p class="firma" id="firma"></p>
+    </section>
 
   </div>
-
-  <footer class="credit">Con affetto, Marzio &amp; Simona</footer>
 </div>
 
 <script>
 /* ============================================================
    DATI DEL MATRIMONIO — MODIFICA QUI
-   Sostituisci i valori segnaposto con le informazioni reali.
+   Le voci lasciate vuote ("") non compaiono nella pagina.
    ============================================================ */
 const DATI = {
-  nomeUno: "Marzio",
-  nomeDue: "Simona",
+  nomeUno: "Simona",
+  nomeDue: "Marzio",
+  data: "10 Giugno 2027",
 
-  frasetta: "Ci sposiamo, e vorremmo che il giorno più bello della nostra vita lo condivideste con noi.",
+  frase: "“Ci sono giorni che restano incisi nel cuore per sempre, e poterlo vivere insieme alle persone che amiamo è il dono più grande.”",
 
-  // Formato libero: comparirà così com'è
-  dataGrande: "12 Giugno 2027",
-  dataPiccola: "Sabato",
+  intro: "Benvenuti nel sito dedicato al nostro matrimonio! Qui troverete tutte le informazioni utili sulla cerimonia, sul ricevimento e su come raggiungerci per festeggiare insieme a noi questo giorno speciale.",
 
-  dettagli: [
+  programma: [
     {
-      label: "Cerimonia",
-      titolo: "Ore 16:30 — Chiesa di San Placeholder",
-      testo: "Via Roma 1, Cittadina (Provincia)"
+      titolo: "La Cerimonia",
+      righe: [
+        ["Orario", "Ore 10:30"],
+        ["Luogo", "Chiesa Parrocchiale di San Giovanni Battista"],
+        // DA COMPLETARE: via e numero civico
+        ["Indirizzo", "Val Brembilla (BG)"],
+        // DA COMPLETARE: parcheggi vicino alla chiesa
+        ["Info utili", "Vi chiediamo la cortesia di arrivare con una quindicina di minuti di anticipo."]
+      ],
+      mappa: "Chiesa Parrocchiale di San Giovanni Battista, Brembilla, Val Brembilla BG"
     },
     {
-      label: "Ricevimento",
-      titolo: "A seguire — Villa Placeholder",
-      testo: "Via delle Rose 10, Cittadina (Provincia)"
-    },
-    {
-      label: "Dress code",
-      titolo: "Elegante campestre",
-      testo: "Toni caldi e naturali sono benvenuti, evitate il bianco"
+      titolo: "Il Ricevimento",
+      righe: [
+        ["Luogo", "Villa Canton"],
+        // DA COMPLETARE: via e numero civico
+        ["Indirizzo", "Trescore Balneario (BG)"],
+        ["Come arrivare", "Dopo la cerimonia ci sposteremo verso la villa per dare inizio ai festeggiamenti (circa 35-40 minuti di auto da Val Brembilla). La struttura dispone di un comodo parcheggio interno per gli ospiti."]
+      ],
+      mappa: "Villa Canton, Trescore Balneario BG"
     }
   ],
 
-  messaggio: "«L'amore non guarda con gli occhi, ma con l'anima.» Non vediamo l'ora di festeggiare con voi.",
+  rsvpTesto: "La vostra presenza sarà il regalo più bello. Per aiutarci a organizzare al meglio ogni dettaglio della giornata, è gradita conferma entro Marzo 2027.",
 
-  rsvpEtichetta: "Fateci sapere se ci sarete",
+  // DA COMPLETARE: numero WhatsApp che riceve le conferme, in formato
+  // internazionale senza spazi né "+". Esempio: 333 1234567 -> "393331234567"
+  rsvpWhatsapp: "",
 
-  // Numero WhatsApp in formato internazionale, senza spazi né "+" né "00"
-  // Esempio Italia: cellulare 333 1234567 -> "393331234567"
-  rsvpWhatsapp: "393331234567",
-  rsvpMessaggioWhatsapp: "Ciao! Confermo con piacere la mia presenza al matrimonio di Marzio e Simona 🤍",
-
-  // Email lasciata come alternativa secondaria
-  rsvpEmail: "marzio.e.simona@example.com",
-  rsvpOggetto: "Conferma presenza - Matrimonio Marzio e Simona",
-
-  rsvpScadenza: "Vi chiediamo gentilmente di rispondere entro il 1 Maggio 2027"
+  regaloTesto: "La cosa più importante per noi è avervi accanto in questo giorno speciale. Se desiderate contribuire al nostro viaggio di nozze potete farlo qui:",
+  // DA COMPLETARE: la sezione compare solo con entrambi i valori
+  regaloIntestatario: "",
+  regaloIban: "",
+  regaloCausale: "Regalo matrimonio Simona e Marzio"
 };
 /* ============================================================
    Fine dati modificabili — sotto c'è solo la logica della pagina
    ============================================================ */
 
-document.getElementById('nameOne').textContent = DATI.nomeUno;
-document.getElementById('nameTwo').textContent = DATI.nomeDue;
-document.getElementById('eyebrowNote').textContent = DATI.frasetta;
-document.getElementById('dateLine').innerHTML = DATI.dataPiccola + '<strong>' + DATI.dataGrande + '</strong>';
-document.getElementById('messageText').textContent = DATI.messaggio;
-document.getElementById('rsvpLabel').textContent = DATI.rsvpEtichetta;
-document.getElementById('rsvpDeadline').textContent = DATI.rsvpScadenza;
-document.getElementById('rsvpButton').href =
-  'https://wa.me/' + DATI.rsvpWhatsapp + '?text=' + encodeURIComponent(DATI.rsvpMessaggioWhatsapp);
+function scrivi(id, testo){ document.getElementById(id).textContent = testo; }
 
-document.getElementById('rsvpEmailLink').href =
-  'mailto:' + DATI.rsvpEmail + '?subject=' + encodeURIComponent(DATI.rsvpOggetto);
+function aggiungiRighe(dl, righe){
+  righe.forEach(function(r){
+    if(!r[1]) return;
+    const riga = document.createElement('div');
+    const dt = document.createElement('dt');
+    const dd = document.createElement('dd');
+    riga.className = 'riga';
+    dt.textContent = r[0];
+    dd.textContent = r[1];
+    if(r[0] === 'Orario' || r[0] === 'Luogo' || r[0] === 'IBAN') dd.className = 'forte';
+    riga.append(dt, dd);
+    dl.appendChild(riga);
+  });
+}
 
-const detailsList = document.getElementById('detailsList');
-DATI.dettagli.forEach(function(d){
-  const row = document.createElement('div');
-  row.className = 'detail-row';
-  row.innerHTML =
-    '<div class="detail-label">' + d.label + '</div>' +
-    '<div class="detail-body"><strong>' + d.titolo + '</strong><span>' + d.testo + '</span></div>';
-  detailsList.appendChild(row);
+scrivi('nameOne', DATI.nomeUno);
+scrivi('nameTwo', DATI.nomeDue);
+scrivi('dataTesto', DATI.data);
+scrivi('fraseTesto', DATI.frase);
+scrivi('introTesto', DATI.intro);
+scrivi('rsvpTesto', DATI.rsvpTesto);
+scrivi('firma', DATI.nomeUno + ' & ' + DATI.nomeDue + ' · ' + DATI.data);
+
+DATI.programma.forEach(function(t){
+  const box = document.createElement('div');
+  const h3 = document.createElement('h3');
+  const dl = document.createElement('dl');
+  const a = document.createElement('a');
+  box.className = 'tappa';
+  h3.textContent = t.titolo;
+  aggiungiRighe(dl, t.righe);
+  a.className = 'bottone leggero';
+  a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(t.mappa);
+  a.target = '_blank';
+  a.rel = 'noopener';
+  a.textContent = 'Apri in Google Maps';
+  a.setAttribute('aria-label', 'Apri in Google Maps: ' + t.titolo);
+  box.append(h3, dl, a);
+  document.getElementById('programma').appendChild(box);
 });
 
-document.title = DATI.nomeUno + ' & ' + DATI.nomeDue + ' — Invito';
+if(DATI.regaloIban && DATI.regaloIntestatario){
+  scrivi('regaloTesto', DATI.regaloTesto);
+  aggiungiRighe(document.getElementById('regaloDati'), [
+    ['Intestatario', DATI.regaloIntestatario],
+    ['IBAN', DATI.regaloIban],
+    ['Causale', DATI.regaloCausale]
+  ]);
+  document.getElementById('regalo').hidden = false;
+}
+
+// La conferma apre WhatsApp con il messaggio già scritto: l'invitato deve solo inviarlo
+function linkConferma(nome, presenza){
+  const testo = 'Ciao! Sono ' + nome + '. ' +
+    (presenza === 'si' ? 'Sì, sarò presente con gioia' : 'Purtroppo non potrò esserci') +
+    ' al matrimonio di ' + DATI.nomeUno + ' e ' + DATI.nomeDue + ' del ' + DATI.data + '.';
+  return 'https://wa.me/' + DATI.rsvpWhatsapp + '?text=' + encodeURIComponent(testo);
+}
+
+document.getElementById('rsvpForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const campo = this.elements.nome;
+  const nome = campo.value.trim();
+  if(!nome){ campo.value = ''; campo.reportValidity(); return; }
+  if(!DATI.rsvpWhatsapp){
+    scrivi('rsvpStato', 'Le conferme non sono ancora attive: riprovate tra qualche giorno.');
+    return;
+  }
+  scrivi('rsvpStato', 'Si apre WhatsApp con il messaggio già pronto: premete invio per completare la conferma.');
+  window.open(linkConferma(nome, this.elements.presenza.value), '_blank', 'noopener');
+});
 
 /* ---------------- interazione busta ---------------- */
 const stage = document.getElementById('stage');
