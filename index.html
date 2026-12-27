@@ -381,7 +381,25 @@
     text-wrap:balance;
   }
 
-  .tappa + .tappa{ margin-top:38px; }
+  .tappa + .tappa{ margin-top:52px; }
+
+  /* nomi di chiesa e villa in evidenza */
+  .luogo{
+    margin:8px -14px 0;
+    font-family:var(--script);
+    font-size:clamp(2.1rem, 9.6vw, 3rem);
+    line-height:1.15;
+    color:var(--gold-testo);
+    text-wrap:balance;
+  }
+  .dove{
+    margin:6px 0 0;
+    font-weight:600;
+    font-size:1.35rem;
+    line-height:1.3;
+    color:var(--verde);
+  }
+  .dove + .testo{ margin-top:14px; }
 
   /* collegamento alla mappa, dentro al discorso */
   .mappa{
@@ -638,13 +656,17 @@ const DATI = {
 
   programma: [
     {
-      testo: "Ci diremo “sì” alle ore 10:30, nella Chiesa Parrocchiale di San Giovanni Battista a Val Brembilla (BG). Sarà bellissimo avervi accanto a noi nel momento più emozionante della giornata.",
-      luogo: "Chiesa di San Giovanni Battista",
+      prima: "Ci diremo “sì” alle ore 10:30, nella",
+      luogo: "Chiesa Parrocchiale di San Giovanni Battista",
+      dove: "Val Brembilla (BG)",
+      dopo: "Sarà bellissimo avervi accanto a noi nel momento più emozionante della giornata.",
       mappa: "Chiesa Parrocchiale di San Giovanni Battista, Brembilla, Val Brembilla BG"
     },
     {
-      testo: "Dopo la cerimonia ci sposteremo a Villa Canton, a Trescore Balneario (BG), per dare inizio ai festeggiamenti e continuare insieme a voi questo giorno speciale.",
+      prima: "Dopo la cerimonia ci sposteremo a",
       luogo: "Villa Canton",
+      dove: "Trescore Balneario (BG)",
+      dopo: "per dare inizio ai festeggiamenti e continuare insieme a voi questo giorno speciale.",
       mappa: "Villa Canton, Trescore Balneario BG"
     }
   ],
@@ -677,18 +699,21 @@ scrivi('firma', DATI.nomeUno + ' & ' + DATI.nomeDue + ' · ' + DATI.data);
 
 DATI.programma.forEach(function(t){
   const box = document.createElement('div');
-  const p = document.createElement('p');
   const a = document.createElement('a');
   box.className = 'tappa';
-  p.className = 'testo';
-  p.textContent = t.testo;
+  [['testo', t.prima], ['luogo', t.luogo], ['dove', t.dove], ['testo', t.dopo]].forEach(function(r){
+    const p = document.createElement('p');
+    p.className = r[0];
+    p.textContent = r[1];
+    box.appendChild(p);
+  });
   a.className = 'mappa';
   a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(t.mappa);
   a.target = '_blank';
   a.rel = 'noopener';
   a.textContent = 'Apri in Google Maps';
   a.setAttribute('aria-label', 'Apri in Google Maps: ' + t.luogo);
-  box.append(p, a);
+  box.appendChild(a);
   document.getElementById('programma').appendChild(box);
 });
 
@@ -723,7 +748,7 @@ document.getElementById('rsvpForm').addEventListener('submit', function(e){
 
 /* ---------------- comparsa durante lo scorrimento ----------------
    Va prima della busta: la copia nel cartoncino deve essere identica. */
-document.getElementById('invite').querySelectorAll('.sezione h2, .sezione .testo, .mappa, .regalo-dati p, .bottone, .rsvp > label, .rsvp fieldset, .saluto, .firma')
+document.getElementById('invite').querySelectorAll('.sezione h2, .sezione .testo, .luogo, .dove, .mappa, .regalo-dati p, .bottone, .rsvp > label, .rsvp fieldset, .saluto, .firma')
   .forEach(function(el){ el.classList.add('appare'); });
 
 (function(){
