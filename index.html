@@ -13,7 +13,7 @@
 <meta property="og:title" content="Simona &amp; Marzio — 10 Giugno 2027">
 <meta property="og:description" content="Ci sposiamo! Aprite la busta per scoprire il nostro invito.">
 <meta property="og:url" content="https://giom98.github.io/invito-nozze-marzio-simona/">
-<meta property="og:image" content="https://giom98.github.io/invito-nozze-marzio-simona/anteprima.png?v=2">
+<meta property="og:image" content="https://giom98.github.io/invito-nozze-marzio-simona/anteprima.png?v=3">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -33,7 +33,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
 
 <style>
   :root{
@@ -47,7 +47,7 @@
     --gold-testo:#85621a;
     --sage:#7C8B6F;
     --serif: 'Cormorant Garamond', serif;
-    --sans: 'Jost', sans-serif;
+    --script: 'Great Vibes', 'Cormorant Garamond', serif;
   }
 
   *{ box-sizing:border-box; }
@@ -60,7 +60,7 @@
     min-height:100%;
     background:var(--paper-dark);
     color:var(--ink);
-    font-family:var(--sans);
+    font-family:var(--serif);
     overflow-x:hidden;
   }
 
@@ -304,9 +304,9 @@
     left:0; right:0; top:48.5%;
     transform:translateY(-50%);
     margin:0;
-    font-family:var(--serif);
-    font-weight:500;
-    font-size:clamp(2.4rem, 12vw, 3.2rem);
+    font-family:var(--script);
+    font-weight:400;
+    font-size:clamp(2.7rem, 13.5vw, 3.6rem);
     line-height:1;
     color:var(--ink);
   }
@@ -319,144 +319,139 @@
   }
 
   .data{
-    margin:14px 0 0;
-    font-family:var(--serif);
+    margin:12px 0 0;
     font-weight:600;
-    font-size:1.7rem;
+    font-size:1.65rem;
     color:var(--verde);
   }
 
   .frase{
-    margin:26px auto 0;
-    max-width:32ch;
-    font-family:var(--serif);
+    margin:24px auto 0;
+    max-width:30ch;
     font-style:italic;
-    font-size:1.3rem;
+    font-weight:500;
+    font-size:1.4rem;
     line-height:1.5;
     color:var(--ink);
     text-wrap:balance;
   }
 
+  /* testi discorsivi, come in una lettera */
   .testo{
-    margin:22px auto 0;
-    max-width:46ch;
-    font-weight:300;
-    font-size:1rem;
-    line-height:1.65;
-    color:var(--ink-soft);
+    margin:20px auto 0;
+    max-width:36ch;
+    font-weight:500;
+    font-size:1.35rem;
+    line-height:1.55;
+    color:var(--ink);
+    text-wrap:pretty;
   }
 
-  .sezione{
-    margin-top:52px;
-    padding-top:44px;
-    border-top:1px solid rgba(169,129,45,0.3);
-    scroll-margin-top:12px;
-  }
+  .sezione{ margin-top:48px; scroll-margin-top:12px; }
   .sezione h2{
     margin:0;
-    font-family:var(--serif);
-    font-weight:500;
-    font-size:2.2rem;
+    font-family:var(--script);
+    font-weight:400;
+    font-size:clamp(1.95rem, 10.4vw, 3.4rem);
     line-height:1.1;
-    color:var(--ink);
+    color:var(--verde);
+    text-wrap:balance;
   }
 
-  .tappa{ margin-top:36px; }
-  .tappa h3{
-    margin:0 0 14px;
-    font-family:var(--serif);
+  .tappa + .tappa{ margin-top:38px; }
+
+  /* collegamento alla mappa, dentro al discorso */
+  .mappa{
+    display:inline-block;
+    margin-top:10px;
+    padding:8px 4px;
     font-style:italic;
-    font-weight:500;
-    font-size:1.55rem;
+    font-weight:600;
+    font-size:1.2rem;
     color:var(--gold-testo);
+    text-decoration:underline;
+    text-decoration-thickness:1px;
+    text-underline-offset:5px;
   }
-  .tappa dl{ margin:0; text-align:left; }
-  .riga{
-    display:grid;
-    grid-template-columns:104px 1fr;
-    gap:14px;
-    padding:13px 0;
-    border-top:1px solid rgba(169,129,45,0.2);
-  }
-  .riga dt{
-    font-family:var(--serif);
-    font-style:italic;
-    font-size:1.05rem;
-    color:var(--gold-testo);
-  }
-  .riga dd{
-    margin:0;
-    font-weight:300;
-    font-size:1rem;
-    line-height:1.55;
-    color:var(--ink-soft);
-    overflow-wrap:anywhere;
-  }
-  .riga dd.forte{ font-weight:500; color:var(--ink); }
+  .mappa:hover{ color:var(--ink); }
 
   .bottone{
-    display:inline-block;
-    margin-top:28px;
-    padding:15px 32px;
-    border:1px solid var(--verde);
+    display:block;
+    margin:32px auto 0;
+    padding:13px 40px 15px;
+    border:0;
+    border-radius:999px;
     background:var(--verde);
     color:#fff;
-    font-family:var(--sans);
-    font-weight:500;
-    font-size:1rem;
-    text-decoration:none;
+    font-family:var(--serif);
+    font-style:italic;
+    font-weight:600;
+    font-size:1.3rem;
     cursor:pointer;
-    transition:background .25s ease;
   }
   .bottone:hover{ background:var(--ink); }
-  .bottone:focus-visible, .rsvp input:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
-  .bottone.leggero{ margin-top:16px; padding:12px 26px; background:transparent; color:var(--verde); }
-  .bottone.leggero:hover{ background:rgba(79,94,73,0.1); }
+  .bottone:focus-visible, .mappa:focus-visible, .rsvp input:focus-visible{ outline:2px solid var(--gold); outline-offset:4px; }
 
-  .rsvp{ margin:30px auto 0; max-width:420px; text-align:left; }
-  .rsvp fieldset{ margin:26px 0 0; padding:0; border:0; }
+  .rsvp{ margin:28px auto 0; max-width:380px; font-weight:500; font-size:1.3rem; color:var(--ink); }
+  .rsvp fieldset{ margin:30px 0 0; padding:0; border:0; }
   .rsvp legend, .rsvp .etichetta{
     display:block;
+    width:100%;
     padding:0;
-    margin-bottom:8px;
-    font-weight:500;
-    color:var(--ink);
+    margin-bottom:6px;
+    font-style:italic;
+    text-align:center;
   }
   .rsvp input[type=text]{
     width:100%;
-    padding:13px 14px;
-    border:1px solid #8b9682;
+    padding:8px 4px 10px;
+    border:0;
+    border-bottom:1px solid #8b9682;
     border-radius:0;
-    background:#fffdf7;
-    font-family:var(--sans);
-    font-size:1rem;
+    background:transparent;
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:1.4rem;
+    text-align:center;
     color:var(--ink);
   }
   .scelta{
     display:flex;
     gap:12px;
     align-items:center;
-    padding:13px 14px;
-    margin-top:8px;
-    border:1px solid rgba(79,94,73,0.35);
+    width:fit-content;
+    margin:0 auto;
+    padding:9px 0;
+    text-align:left;
+    line-height:1.25;
     cursor:pointer;
-    color:var(--ink);
   }
-  .scelta:has(input:checked){ border-color:var(--verde); background:rgba(79,94,73,0.09); }
   .scelta input{ width:20px; height:20px; margin:0; flex:none; accent-color:var(--verde); }
-  .rsvp .bottone{ width:100%; }
-  .stato{ margin:14px 0 0; text-align:center; font-size:.95rem; line-height:1.5; color:var(--ink); }
+  .stato{ margin:16px 0 0; text-align:center; font-size:1.2rem; line-height:1.45; }
   .stato:empty{ display:none; }
 
-  .saluto{
-    margin:0;
-    font-family:var(--serif);
-    font-style:italic;
-    font-size:1.5rem;
-    line-height:1.4;
+  .regalo-dati{ margin-top:22px; font-weight:600; font-size:1.3rem; line-height:1.4; color:var(--verde); }
+  .regalo-dati p{ margin:0 0 6px; text-wrap:balance; }
+  .regalo-dati .iban{
+    font-size:clamp(1rem, 4.6vw, 1.3rem);
+    font-variant-numeric:lining-nums;
     color:var(--ink);
+    overflow-wrap:anywhere;
+    -webkit-user-select:all;
+    user-select:all;               /* un tocco prolungato seleziona tutto l'IBAN */
   }
-  .firma{ margin:14px 0 0; font-family:var(--serif); font-size:1.25rem; line-height:1.5; color:var(--verde); }
+
+  .saluto{
+    margin:0 auto;
+    max-width:14em;
+    font-family:var(--script);
+    font-size:clamp(2.1rem, 9.5vw, 2.6rem);
+    line-height:1.2;
+    color:var(--verde);
+    text-wrap:balance;
+  }
+  .firma{ margin:18px 0 0; font-weight:600; font-size:1.3rem; line-height:1.5; color:var(--ink); }
+
 
   /* ---------- fiori ai lati, tra una sezione e l'altra ---------- */
   .invite-card{ overflow:hidden; }
@@ -470,7 +465,7 @@
   .fiori .dx{ right:-12px; height:88%; }
   .fiori.scambiati .sx{ left:auto; right:-6px; --specchio:-1; }
   .fiori.scambiati .dx{ right:auto; left:-12px; --specchio:-1; }
-  .fiori + .sezione{ margin-top:0; padding-top:30px; border-top:0; }
+  .fiori + .sezione{ margin-top:26px; }
 
   /* ---------- comparsa durante lo scorrimento ---------- */
   .appare{
@@ -561,7 +556,7 @@
     </div>
 
     <section class="sezione" id="conferma">
-      <h2>Ci sarete?</h2>
+      <h2>Conferma la presenza</h2>
       <p class="testo" id="rsvpTesto"></p>
       <form class="rsvp" id="rsvpForm">
         <label><span class="etichetta">Nome e Cognome (obbligatorio)</span>
@@ -578,9 +573,12 @@
 
     <!-- Compare solo quando in DATI sono presenti intestatario e IBAN -->
     <section class="sezione" id="regalo" hidden>
-      <h2>Un pensiero per noi</h2>
       <p class="testo" id="regaloTesto"></p>
-      <div class="tappa"><dl id="regaloDati"></dl></div>
+      <div class="regalo-dati">
+        <p id="regaloIntestatario"></p>
+        <p class="iban" id="regaloIban"></p>
+        <p id="regaloCausale"></p>
+      </div>
       <p class="testo">Grazie di cuore!</p>
     </section>
 
@@ -611,25 +609,13 @@ const DATI = {
 
   programma: [
     {
-      titolo: "La Cerimonia",
-      righe: [
-        ["Orario", "Ore 10:30"],
-        ["Luogo", "Chiesa Parrocchiale di San Giovanni Battista"],
-        // DA COMPLETARE: via e numero civico
-        ["Indirizzo", "Val Brembilla (BG)"],
-        // DA COMPLETARE: parcheggi vicino alla chiesa
-        ["Info utili", "Vi chiediamo la cortesia di arrivare con una quindicina di minuti di anticipo."]
-      ],
+      testo: "Ci diremo “sì” alle ore 10:30, nella Chiesa Parrocchiale di San Giovanni Battista a Val Brembilla (BG). Sarà bellissimo avervi accanto a noi nel momento più emozionante della giornata.",
+      luogo: "Chiesa di San Giovanni Battista",
       mappa: "Chiesa Parrocchiale di San Giovanni Battista, Brembilla, Val Brembilla BG"
     },
     {
-      titolo: "Il Ricevimento",
-      righe: [
-        ["Luogo", "Villa Canton"],
-        // DA COMPLETARE: via e numero civico
-        ["Indirizzo", "Trescore Balneario (BG)"],
-        ["Come arrivare", "Dopo la cerimonia ci sposteremo verso la villa per dare inizio ai festeggiamenti (circa 35-40 minuti di auto da Val Brembilla). La struttura dispone di un comodo parcheggio interno per gli ospiti."]
-      ],
+      testo: "Dopo la cerimonia ci sposteremo a Villa Canton, a Trescore Balneario (BG), per dare inizio ai festeggiamenti e continuare insieme a voi questo giorno speciale.",
+      luogo: "Villa Canton",
       mappa: "Villa Canton, Trescore Balneario BG"
     }
   ],
@@ -641,9 +627,9 @@ const DATI = {
   rsvpWhatsapp: "",
 
   regaloTesto: "La cosa più importante per noi è avervi accanto in questo giorno speciale. Se desiderate contribuire al nostro viaggio di nozze potete farlo qui:",
-  // DA COMPLETARE: la sezione compare solo con entrambi i valori
-  regaloIntestatario: "",
-  regaloIban: "",
+  // La sezione compare solo se ci sono sia intestatario sia IBAN
+  regaloIntestatario: "Simona Gerroni, Marzio Baroni",
+  regaloIban: "IT21K0306234210000003147103",
   regaloCausale: "Regalo matrimonio Simona e Marzio"
 };
 /* ============================================================
@@ -651,21 +637,6 @@ const DATI = {
    ============================================================ */
 
 function scrivi(id, testo){ document.getElementById(id).textContent = testo; }
-
-function aggiungiRighe(dl, righe){
-  righe.forEach(function(r){
-    if(!r[1]) return;
-    const riga = document.createElement('div');
-    const dt = document.createElement('dt');
-    const dd = document.createElement('dd');
-    riga.className = 'riga';
-    dt.textContent = r[0];
-    dd.textContent = r[1];
-    if(r[0] === 'Orario' || r[0] === 'Luogo' || r[0] === 'IBAN') dd.className = 'forte';
-    riga.append(dt, dd);
-    dl.appendChild(riga);
-  });
-}
 
 scrivi('nameOne', DATI.nomeUno);
 scrivi('nameTwo', DATI.nomeDue);
@@ -676,29 +647,26 @@ scrivi('firma', DATI.nomeUno + ' & ' + DATI.nomeDue + ' · ' + DATI.data);
 
 DATI.programma.forEach(function(t){
   const box = document.createElement('div');
-  const h3 = document.createElement('h3');
-  const dl = document.createElement('dl');
+  const p = document.createElement('p');
   const a = document.createElement('a');
   box.className = 'tappa';
-  h3.textContent = t.titolo;
-  aggiungiRighe(dl, t.righe);
-  a.className = 'bottone leggero';
+  p.className = 'testo';
+  p.textContent = t.testo;
+  a.className = 'mappa';
   a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(t.mappa);
   a.target = '_blank';
   a.rel = 'noopener';
   a.textContent = 'Apri in Google Maps';
-  a.setAttribute('aria-label', 'Apri in Google Maps: ' + t.titolo);
-  box.append(h3, dl, a);
+  a.setAttribute('aria-label', 'Apri in Google Maps: ' + t.luogo);
+  box.append(p, a);
   document.getElementById('programma').appendChild(box);
 });
 
 if(DATI.regaloIban && DATI.regaloIntestatario){
   scrivi('regaloTesto', DATI.regaloTesto);
-  aggiungiRighe(document.getElementById('regaloDati'), [
-    ['Intestatario', DATI.regaloIntestatario],
-    ['IBAN', DATI.regaloIban],
-    ['Causale', DATI.regaloCausale]
-  ]);
+  scrivi('regaloIntestatario', DATI.regaloIntestatario);
+  scrivi('regaloIban', DATI.regaloIban);
+  scrivi('regaloCausale', 'Causale: ' + DATI.regaloCausale);
   document.getElementById('regalo').hidden = false;
 }
 
@@ -725,7 +693,7 @@ document.getElementById('rsvpForm').addEventListener('submit', function(e){
 
 /* ---------------- comparsa durante lo scorrimento ----------------
    Va prima della busta: la copia nel cartoncino deve essere identica. */
-document.getElementById('invite').querySelectorAll('.sezione h2, .sezione h3, .sezione .testo, .riga, .bottone, .rsvp > label, .rsvp fieldset, .saluto, .firma')
+document.getElementById('invite').querySelectorAll('.sezione h2, .sezione .testo, .mappa, .regalo-dati p, .bottone, .rsvp > label, .rsvp fieldset, .saluto, .firma')
   .forEach(function(el){ el.classList.add('appare'); });
 
 (function(){
